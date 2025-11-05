@@ -1,0 +1,26 @@
+Defect_001: Transfer to other bank process
+
+Step to reproduce:
+1. Select other bank to transfer
+2. Enter ref1 and amount > click 'Next'
+3. Review screen > click 'Next'
+4. Enter PIN
+
+Actual result:
+APer enter PIN, customer get error message for incorrect PIN while he/her make sure
+PIN is correct.
+After attempt 3 times, still not able pass this process and PIN is locked
+
+Expected result:
+The system should be able to transfer successful.
+
+After Invenstigate:
+
+Severity : High
+Priority : High
+
+1. Impact on Core Functionality: Inter-bank transfer is a critical core function that is completely blocked for customers (Complete Blocking)
+2. No Workaround Available: Customers cannot find an alternative solution because their PIN gets locked after 3 attempts
+3. Security Impact: PIN lockout prevents customers from accessing their account temporarily and requires contacting the bank to unlock
+4. Valid Data Rejected: The system rejects a correct PIN, which is a serious authentication validation issue
+5. Affects a lot of Customers: If this is a widespread bug, it impacts all customers who need to transfer money to other banks

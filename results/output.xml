@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.14.0 on darwin)" generated="2025-11-04T21:18:50.149066" rpa="false" schemaversion="5">
+<suite id="s1" name="Automate 06" source="/Users/cni/TTB-Spark/frontend/src/robot/e2e/automate_06.robot">
+<test id="s1-t1" name="TC01 - Basic Example From Problem Description" line="6">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.161957" level="INFO">${result} = TRYME</msg>
+<var>${result}</var>
+<arg>VTAOG</arg>
+<arg>2</arg>
+<status status="PASS" start="2025-11-04T21:18:50.161878" elapsed="0.000095"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>TRYME</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.162090" elapsed="0.000074"/>
+</kw>
+<doc>Test with the example provided: VTAOG with k=2 should return TRYME</doc>
+<tag>basic</tag>
+<tag>example</tag>
+<status status="PASS" start="2025-11-04T21:18:50.161633" elapsed="0.000580"/>
+</test>
+<test id="s1-t2" name="TC02 - Single Character Decryption" line="12">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.162433" level="INFO">${result} = A</msg>
+<var>${result}</var>
+<arg>C</arg>
+<arg>2</arg>
+<status status="PASS" start="2025-11-04T21:18:50.162388" elapsed="0.000054"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>A</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.162483" elapsed="0.000054"/>
+</kw>
+<doc>Test decryption of a single character</doc>
+<tag>basic</tag>
+<tag>boundary</tag>
+<status status="PASS" start="2025-11-04T21:18:50.162278" elapsed="0.000298"/>
+</test>
+<test id="s1-t3" name="TC03 - Zero Shift" line="18">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.162767" level="INFO">${result} = HELLO</msg>
+<var>${result}</var>
+<arg>HELLO</arg>
+<arg>0</arg>
+<status status="PASS" start="2025-11-04T21:18:50.162724" elapsed="0.000051"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>HELLO</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.162812" elapsed="0.000048"/>
+</kw>
+<doc>Test with k=0, string should remain unchanged</doc>
+<tag>basic</tag>
+<tag>edge</tag>
+<status status="PASS" start="2025-11-04T21:18:50.162631" elapsed="0.000264"/>
+</test>
+<test id="s1-t4" name="TC04 - Full Alphabet Shift" line="24">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.163086" level="INFO">${result} = TESTING</msg>
+<var>${result}</var>
+<arg>TESTING</arg>
+<arg>26</arg>
+<status status="PASS" start="2025-11-04T21:18:50.163046" elapsed="0.000048"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>TESTING</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.163134" elapsed="0.000047"/>
+</kw>
+<doc>Test with k=26, should return same string (full rotation)</doc>
+<tag>edge</tag>
+<tag>rotation</tag>
+<status status="PASS" start="2025-11-04T21:18:50.162946" elapsed="0.000269"/>
+</test>
+<test id="s1-t5" name="TC05 - Wrap Around At Beginning" line="30">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.163400" level="INFO">${result} = XYZ</msg>
+<var>${result}</var>
+<arg>ABC</arg>
+<arg>3</arg>
+<status status="PASS" start="2025-11-04T21:18:50.163361" elapsed="0.000047"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>XYZ</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.163444" elapsed="0.000046"/>
+</kw>
+<doc>Test wrapping when going past 'A' (A-1=Z, B-2=Z)</doc>
+<tag>boundary</tag>
+<tag>wraparound</tag>
+<status status="PASS" start="2025-11-04T21:18:50.163264" elapsed="0.000260"/>
+</test>
+<test id="s1-t6" name="TC06 - Large Shift Value" line="36">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.163692" level="INFO">${result} = FCJJM</msg>
+<var>${result}</var>
+<arg>HELLO</arg>
+<arg>28</arg>
+<status status="PASS" start="2025-11-04T21:18:50.163655" elapsed="0.000045"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>FCJJM</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.163736" elapsed="0.000042"/>
+</kw>
+<kw name="Log" owner="BuiltIn" type="TEARDOWN">
+<msg time="2025-11-04T21:18:50.163874" level="INFO">k=28 is equivalent to k=2 (28 % 26 = 2)</msg>
+<arg>k=28 is equivalent to k=2 (28 % 26 = 2)</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.163842" elapsed="0.000044"/>
+</kw>
+<doc>Test with shift larger than 26</doc>
+<tag>edge</tag>
+<tag>large_value</tag>
+<status status="PASS" start="2025-11-04T21:18:50.163572" elapsed="0.000333"/>
+</test>
+<test id="s1-t7" name="TC07 - All Same Letters" line="43">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.164081" level="INFO">${result} = VVVVV</msg>
+<var>${result}</var>
+<arg>AAAAA</arg>
+<arg>5</arg>
+<status status="PASS" start="2025-11-04T21:18:50.164043" elapsed="0.000046"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>VVVVV</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.164124" elapsed="0.000043"/>
+</kw>
+<doc>Test string with repeated same character</doc>
+<tag>basic</tag>
+<status status="PASS" start="2025-11-04T21:18:50.163958" elapsed="0.000243"/>
+</test>
+<test id="s1-t8" name="TC08 - Maximum Shift Within Alphabet" line="49">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.164378" level="INFO">${result} = CBOBOB</msg>
+<var>${result}</var>
+<arg>BANANA</arg>
+<arg>25</arg>
+<status status="PASS" start="2025-11-04T21:18:50.164338" elapsed="0.000047"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>CBOBOB</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.164420" elapsed="0.000045"/>
+</kw>
+<doc>Test with k=25 (almost full rotation)</doc>
+<tag>boundary</tag>
+<status status="PASS" start="2025-11-04T21:18:50.164246" elapsed="0.000253"/>
+</test>
+<test id="s1-t9" name="TC09 - Long String Decryption" line="55">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.164671" level="INFO">${result} = HELLOMXXIGEEKPIHCDN</msg>
+<var>${result}</var>
+<arg>KHOORPAALJHHNSLKFGQ</arg>
+<arg>3</arg>
+<status status="PASS" start="2025-11-04T21:18:50.164631" elapsed="0.000047"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>HELLOMXXIGEEKPIHCDN</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.164712" elapsed="0.000045"/>
+</kw>
+<doc>Test with a longer encrypted message</doc>
+<tag>stress</tag>
+<status status="PASS" start="2025-11-04T21:18:50.164545" elapsed="0.000247"/>
+</test>
+<test id="s1-t10" name="TC10 - All Z Characters" line="61">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.164958" level="INFO">${result} = YYYY</msg>
+<var>${result}</var>
+<arg>ZZZZ</arg>
+<arg>1</arg>
+<status status="PASS" start="2025-11-04T21:18:50.164919" elapsed="0.000047"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>YYYY</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.165001" elapsed="0.000045"/>
+</kw>
+<doc>Test edge case with all Z's</doc>
+<tag>boundary</tag>
+<tag>edge</tag>
+<status status="PASS" start="2025-11-04T21:18:50.164838" elapsed="0.000242"/>
+</test>
+<test id="s1-t11" name="TC11 - Alphabet In Order" line="67">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.165248" level="INFO">${result} = ZABCDEFGHIJKLMNOPQRSTUVWXY</msg>
+<var>${result}</var>
+<arg>ABCDEFGHIJKLMNOPQRSTUVWXYZ</arg>
+<arg>1</arg>
+<status status="PASS" start="2025-11-04T21:18:50.165208" elapsed="0.000048"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>ZABCDEFGHIJKLMNOPQRSTUVWXY</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.165291" elapsed="0.000054"/>
+</kw>
+<doc>Test complete alphabet</doc>
+<tag>comprehensive</tag>
+<status status="PASS" start="2025-11-04T21:18:50.165126" elapsed="0.000253"/>
+</test>
+<test id="s1-t12" name="TC12 - Shift By 13 (ROT13 Equivalent)" line="73">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.165555" level="INFO">${result} = HELLOWORLD</msg>
+<var>${result}</var>
+<arg>URYYBJBEYQ</arg>
+<arg>13</arg>
+<status status="PASS" start="2025-11-04T21:18:50.165517" elapsed="0.000045"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>HELLOWORLD</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.165597" elapsed="0.000042"/>
+</kw>
+<doc>Test with k=13, similar to ROT13 cipher</doc>
+<tag>special</tag>
+<status status="PASS" start="2025-11-04T21:18:50.165425" elapsed="0.000247"/>
+</test>
+<test id="s1-t13" name="TC13 - Empty String Edge Case" line="79">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.166057" level="INFO">${result} = </msg>
+<var>${result}</var>
+<arg>${EMPTY}</arg>
+<arg>5</arg>
+<status status="PASS" start="2025-11-04T21:18:50.165858" elapsed="0.000207"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>${EMPTY}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.166101" elapsed="0.000139"/>
+</kw>
+<doc>Test behavior with empty string</doc>
+<tag>edge</tag>
+<tag>negative</tag>
+<status status="PASS" start="2025-11-04T21:18:50.165718" elapsed="0.000560"/>
+</test>
+<test id="s1-t14" name="TC14 - Palindrome Pattern" line="85">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.166452" level="INFO">${result} = ZABAZ</msg>
+<var>${result}</var>
+<arg>ABCBA</arg>
+<arg>1</arg>
+<status status="PASS" start="2025-11-04T21:18:50.166414" elapsed="0.000046"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>ZABAZ</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.166494" elapsed="0.000044"/>
+</kw>
+<doc>Test with palindromic pattern</doc>
+<tag>pattern</tag>
+<status status="PASS" start="2025-11-04T21:18:50.166328" elapsed="0.000264"/>
+</test>
+<test id="s1-t15" name="TC15 - Consecutive Letters Backward" line="91">
+<kw name="Simple Cipher" owner="simple_cipher_06">
+<msg time="2025-11-04T21:18:50.166869" level="INFO">${result} = CBAZ</msg>
+<var>${result}</var>
+<arg>DCBA</arg>
+<arg>1</arg>
+<status status="PASS" start="2025-11-04T21:18:50.166818" elapsed="0.000062"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}</arg>
+<arg>CBAZ</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-11-04T21:18:50.166927" elapsed="0.000054"/>
+</kw>
+<doc>Test shifting consecutive letters</doc>
+<tag>pattern</tag>
+<status status="PASS" start="2025-11-04T21:18:50.166665" elapsed="0.000356"/>
+</test>
+<doc>Test cases for Simple Cipher function</doc>
+<status status="PASS" start="2025-11-04T21:18:50.149559" elapsed="0.017601"/>
+</suite>
+<statistics>
+<total>
+<stat pass="15" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="4" fail="0" skip="0">basic</stat>
+<stat pass="4" fail="0" skip="0">boundary</stat>
+<stat pass="1" fail="0" skip="0">comprehensive</stat>
+<stat pass="5" fail="0" skip="0">edge</stat>
+<stat pass="1" fail="0" skip="0">example</stat>
+<stat pass="1" fail="0" skip="0">large_value</stat>
+<stat pass="1" fail="0" skip="0">negative</stat>
+<stat pass="2" fail="0" skip="0">pattern</stat>
+<stat pass="1" fail="0" skip="0">rotation</stat>
+<stat pass="1" fail="0" skip="0">special</stat>
+<stat pass="1" fail="0" skip="0">stress</stat>
+<stat pass="1" fail="0" skip="0">wraparound</stat>
+</tag>
+<suite>
+<stat name="Automate 06" id="s1" pass="15" fail="0" skip="0">Automate 06</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,0 +1,101 @@
+Defect_001: Login successful but page not redirected
+
+Detail:
+After entering valid Username and Password, the system shows a success response but remains on the Login page.
+
+Step to Reproduce:
+- Go to the Login page
+- Enter a valid Username and Password
+- Click the Login button
+- Observe the page behavior
+
+Actual Result:
+User stays on the Login page even though the login was successful.
+
+Expected Result:
+User should be redirected to the Home or Dashboard page after a successful login.
+
+
+Defect_002: Login success but blank page displayed
+
+Detail:
+After successful authentication, the application displays a blank white screen instead of the dashboard.
+
+Step to Reproduce:
+- Enter valid login credentials
+- Click Login
+- Observe the result
+
+Actual Result:
+Blank white page appears after login.
+
+Expected Result:
+Dashboard should load normally with user data.
+
+
+Defect_003: User profile not loaded after successfully login
+
+Detail:
+User logs in successfully, but profile details such as name and role are not displayed on the Dashboard.
+
+Step to Reproduce:
+- Login with valid credentials
+- Wait until Dashboard is loaded
+- Observe the user information section
+
+Actual Result:
+Dashboard loads but shows missing user information.
+
+Expected Result:
+User profile and name should be displayed correctly on the Dashboard.
+
+
+Defect_004: Session not maintained after login
+
+Detail:
+After a successful login, refreshing the page logs the user out automatically.
+
+Step to Reproduce:
+- Login with valid credentials
+- Once Dashboard loads, refresh the browser
+- Observe login status
+
+Actual Result:
+System logs the user out automatically after refresh.
+
+Expected Result:
+User session should persist until logout.
+
+
+Defect_005: API returns 401 Unauthorized after login success
+
+Detail:
+After login success, certain APIs on the Dashboard return a 401 Unauthorized error.
+
+Step to Reproduce:
+- Login with valid credentials
+- Open browser console or network tab
+- Observe API calls on the Dashboard
+
+Actual Result:
+Some APIs return 401 Unauthorized response.
+
+Expected Result:
+All APIs should return 200 OK after login.
+
+
+Defect_006: API returns 403 Forbidden after login success
+
+Detail:
+After login success, certain APIs on the Dashboard return a 403 Forbidden error.
+
+Step to Reproduce:
+- Login with valid credentials
+- Open browser console or network tab
+- Observe API calls on the Dashboard
+
+Actual Result:
+Some APIs return 403 Forbidden response.
+
+Expected Result:
+All APIs should return 200 OK after login.

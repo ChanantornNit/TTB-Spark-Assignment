@@ -1,0 +1,28 @@
+6. Please write a query to display all of product name from table : Products
+Solution : Assume that query from table Products
+Answer: 
+
+SELECT product_name
+FROM Products;
+
+7. Please write a query to display the id , name and citizen who have registered date in 2022
+
+Solution : Assume that query from table customers
+Answer: 
+
+SELECT id, name, citizen
+FROM Customers
+Where registered_date BETWEEN '2022-01-01' AND '2022-12-31';
+
+8. Please write a query to display product id ,product name ,customer full name , customer
+citizen who have customer_id = '001110001'
+
+Solution : Assume that we have 2 tables join.
+Answer:
+
+SELECT p.product_id, p.product_name, CONCAT(c.first_name ,' ' , c.last_name) AS customer_full_name, c.citizen
+FROM Products p
+Join Customers c
+ON p.customers_id = c.customers_id
+WHERE c.customer_id = '001110001';
+
